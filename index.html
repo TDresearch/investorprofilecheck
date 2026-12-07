@@ -14,18 +14,19 @@
   --bg:#f3f5f2; --surface:#ffffff; --ink:#16231f; --muted:#55665f; --line:#d8dfda;
   --accent:#0e6b5c; --accent-ink:#ffffff; --track:#e3e9e5;
   --high:#a3261f; --high-bg:#fbe7e4; --med:#8a5200; --med-bg:#fbf0db; --note:#33506b; --note-bg:#e7eef6; --ok:#1d6a39; --ok-bg:#e2f3e7;
+  --lv1:#d4182a; --lv1t:#c4161c;--lv2:#d4610c; --lv2t:#a8470a;--lv3:#a68000; --lv3t:#7a6200;--lv4:#3a8d42; --lv4t:#2e7d32;--lv5:#14663a; --lv5t:#14663a;--bd1:#14663a; --bd1t:#14663a;--bd2:#3a8d42; --bd2t:#2e7d32;--bd3:#6f7a74; --bd3t:#59635d;--bd4:#d9524c; --bd4t:#c4443d;--bd5:#8f1b1b; --bd5t:#8f1b1b;
   --display:"Source Serif 4",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1613; --surface:#17211d; --ink:#e8f0ec; --muted:#9db1a8; --line:#2b3a34;
   --accent:#4cc3ab; --accent-ink:#05201a; --track:#25322d;
-  --high:#ff9a90; --high-bg:#3d1d1a; --med:#f0b45c; --med-bg:#3a2d13; --note:#8dbbe4; --note-bg:#172a3b; --ok:#86d6a1; --ok-bg:#14301f;
+  --high:#ff9a90; --high-bg:#3d1d1a; --med:#f0b45c; --med-bg:#3a2d13; --note:#8dbbe4; --note-bg:#172a3b; --ok:#86d6a1; --ok-bg:#14301f; --lv1:#ff5a52; --lv1t:#ff7a72;--lv2:#ff9a3d; --lv2t:#ff9a3d;--lv3:#f5d442; --lv3t:#f5d442;--lv4:#8fd46a; --lv4t:#8fd46a;--lv5:#2e9e5b; --lv5t:#4fc07c;--bd1:#2e9e5b; --bd1t:#4fc07c;--bd2:#8fd46a; --bd2t:#8fd46a;--bd3:#9aa6a0; --bd3t:#9aa6a0;--bd4:#ff8a84; --bd4t:#ff8a84;--bd5:#e5484d; --bd5t:#ff6b70;
   color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#0f1613; --surface:#17211d; --ink:#e8f0ec; --muted:#9db1a8; --line:#2b3a34;
   --accent:#4cc3ab; --accent-ink:#05201a; --track:#25322d;
-  --high:#ff9a90; --high-bg:#3d1d1a; --med:#f0b45c; --med-bg:#3a2d13; --note:#8dbbe4; --note-bg:#172a3b; --ok:#86d6a1; --ok-bg:#14301f;
+  --high:#ff9a90; --high-bg:#3d1d1a; --med:#f0b45c; --med-bg:#3a2d13; --note:#8dbbe4; --note-bg:#172a3b; --ok:#86d6a1; --ok-bg:#14301f; --lv1:#ff5a52; --lv1t:#ff7a72;--lv2:#ff9a3d; --lv2t:#ff9a3d;--lv3:#f5d442; --lv3t:#f5d442;--lv4:#8fd46a; --lv4t:#8fd46a;--lv5:#2e9e5b; --lv5t:#4fc07c;--bd1:#2e9e5b; --bd1t:#4fc07c;--bd2:#8fd46a; --bd2t:#8fd46a;--bd3:#9aa6a0; --bd3t:#9aa6a0;--bd4:#ff8a84; --bd4t:#ff8a84;--bd5:#e5484d; --bd5t:#ff6b70;
   color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -38,8 +39,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;l
 </head>
 <body>
 <style>
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-.top{padding:28px 0 8px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.top{padding:24px 20px 6px}
 .top h1{font-size:clamp(26px,4vw,36px)}
 .top p{margin:8px 0 0;color:var(--muted);max-width:62ch}
 .disc{padding:10px 12px;border-left:3px solid var(--note);background:var(--note-bg);color:var(--ink)!important;font-size:13px;border-radius:0 6px 6px 0}
@@ -53,7 +54,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;l
 </header>
 
 <style>
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
 .stack{display:grid;gap:16px;padding-bottom:28px;grid-template-columns:minmax(0,1fr)}
 .card h2{font-size:19px;margin-bottom:4px}
 .hint{margin:0 0 14px;color:var(--muted);font-size:13px}
@@ -109,28 +110,37 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;l
 </main>
 
 <style>
-.res{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.res{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px}.res>.full{grid-column:1/-1}}
+.kv.k6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.kv.k6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .res h2{font-size:15px;font-weight:600;font-family:var(--body);color:var(--muted);letter-spacing:0}
-.profile-name{font-family:var(--display);font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.1;margin:2px 0 6px}
+.profile-name{font-family:var(--display);font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.1;margin:2px 0 6px;color:var(--ct,var(--ink))}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 4px}
-.seg{height:10px;border-radius:5px;background:var(--track)}
-.seg.on{background:var(--accent)}
+.lv1{--c:var(--lv1);--ct:var(--lv1t)}.lv2{--c:var(--lv2);--ct:var(--lv2t)}.lv3{--c:var(--lv3);--ct:var(--lv3t)}.lv4{--c:var(--lv4);--ct:var(--lv4t)}.lv5{--c:var(--lv5);--ct:var(--lv5t)}
+.bd1{--c:var(--bd1);--ct:var(--bd1t)}.bd2{--c:var(--bd2);--ct:var(--bd2t)}.bd3{--c:var(--bd3);--ct:var(--bd3t)}.bd4{--c:var(--bd4);--ct:var(--bd4t)}.bd5{--c:var(--bd5);--ct:var(--bd5t)}
+.seg{height:10px;border-radius:5px;background:var(--track);align-self:end}
+.seg.on{height:16px;background:var(--c)}
+.lvt{color:var(--ct);font-weight:600}
+.lbl{color:var(--muted);display:flex;align-items:center;gap:4px}
+.lbl.on{color:var(--ct);font-weight:700}
+.lbl.on::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--c)}
 .scale-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;color:var(--muted);line-height:1.2}
-.scale-labels span:nth-child(1){text-align:left}.scale-labels span:nth-child(5){text-align:right}.scale-labels span:not(:first-child):not(:last-child){text-align:center}
+.scale-labels span:nth-child(1){justify-content:flex-start}.scale-labels span:nth-child(5){justify-content:flex-end}.scale-labels span:not(:first-child):not(:last-child){justify-content:center}
 @media (max-width:520px){.scale-labels{display:flex;justify-content:space-between}.scale-labels span:nth-child(2),.scale-labels span:nth-child(3),.scale-labels span:nth-child(4){display:none}}
 .limit{margin:10px 0 0;font-size:14px}
-.meters{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.meters{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .mh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500}
 .mh strong{font-variant-numeric:tabular-nums;font-size:16px}
 .track{height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin:5px 0 3px}
-.fill{height:100%;background:var(--accent);border-radius:5px;transition:width .25s}
+.fill{height:100%;background:var(--c,var(--accent));border-radius:5px;transition:width .25s}
 .mn{margin:0;font-size:12.5px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
-th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:500;color:var(--muted);font-size:12px}
 .tw{overflow-x:auto;max-width:100%}
-.kv{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 14px}
+.kv{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0 10px}
 .kv div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 .kv span{display:block;font-size:12px;color:var(--muted)}
 .kv b{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -201,7 +211,7 @@ var RP = (function () {
       [1, 'Sold some or all'], [2, 'I was not investing'], [3, 'Held'], [4, 'Bought more']] }
   ];
 
-  var GOALS = ['Retirement', 'Home or property', 'Wedding or major purchase', 'Education', 'Business capital', 'Emergency fund', 'General wealth'];
+  var GOALS = ['Retirement', 'Home or property'];
   var PRIORITIES = [['essential', 'Essential'], ['important', 'Important'], ['nice', 'Nice to have']];
   var LIQ = [['no', 'No, I will leave it alone'], ['maybe', 'Maybe'], ['likely', 'Likely']];
 
@@ -231,7 +241,20 @@ var RP = (function () {
 
   function annuity(rAnnual, n) {
     var rm = Math.pow(1 + rAnnual, 1 / 12) - 1;
-    return rm < 1e-9 ? n : (Math.pow(1 + rm, n) - 1) / rm;
+    return Math.abs(rm) < 1e-9 ? n : (Math.pow(1 + rm, n) - 1) / rm;
+  }
+  // Home loan defaults. Rates change often (the Pag-IBIG promo rate runs to 31 Dec 2026), so users can edit them.
+  var LOAN = {
+    pagibig: { label: 'Pag-IBIG loan', down: 10, fees: 5, rate: 5.75, term: 30 },
+    bank:    { label: 'Bank loan',     down: 20, fees: 5, rate: 8,    term: 20 }
+  };
+  var PAGIBIG_MAX = 10000000;   // Pag-IBIG maximum housing loan per borrower
+  var DRAW_RATE = 0.04;         // retirement draw rule of thumb
+  var PAY_RATIO = 0.35;         // lenders typically want the payment under about 35% of gross monthly income
+  function pmt(P, ratePct, years) {
+    var n = Math.round(years * 12), rm = ratePct / 100 / 12;
+    if (P <= 0) return 0;
+    return rm < 1e-9 ? P / n : P * rm / (1 - Math.pow(1 + rm, -n));
   }
   function months(y) { return Math.max(1, Math.round(y * 12)); }
   function fv(S, C, r, y) {
@@ -243,13 +266,16 @@ var RP = (function () {
     var resid = Tf - S * Math.pow(1 + r, n / 12);
     return resid <= 0 ? 0 : resid / annuity(r, n);
   }
-  function reqReturn(S, C, Tf, y) {
-    if (fv(S, C, 0, y) >= Tf) return 0;
-    if (fv(S, C, 0.3, y) < Tf) return null;
+  // conv maps the quoted (nominal) rate to the rate used for compounding (identity, or the real rate for retirement)
+  function reqReturn(S, C, Tf, y, conv) {
+    conv = conv || function (x) { return x; };
+    var f = function (rate) { return fv(S, C, conv(rate), y); };
+    if (f(0) >= Tf) return 0;
+    if (f(0.3) < Tf) return null;
     var lo = 0, hi = 0.3;
     for (var i = 0; i < 60; i++) {
       var mid = (lo + hi) / 2;
-      if (fv(S, C, mid, y) >= Tf) hi = mid; else lo = mid;
+      if (f(mid) >= Tf) hi = mid; else lo = mid;
     }
     return hi;
   }
@@ -297,17 +323,35 @@ var RP = (function () {
     var g = inp.goal, goal = null;
     if (g.target > 0 && g.target <= 1e9 && inp.years >= 0.5 && inp.years <= 60) {
       var y = Math.max(0.5, Math.round(inp.years * 12) / 12); // whole months, so growth and inflation use the same period
-      var Tf = g.target * Math.pow(1 + as.inflation / 100, y);
-      var r = band.ret / 100;
-      var proj = fv(g.saved, g.monthly, r, y);
+      var isRet = g.name === 'Retirement';
+      var inflPct = (isRet && typeof g.inflation === 'number') ? g.inflation : as.inflation;
+      var override = isRet && typeof g.growth === 'number';
+      var infl = Math.pow(1 + inflPct / 100, y);
+      var ln = (g.name === 'Home or property' && g.loan && g.loan.type !== 'none') ? g.loan : null;
+      var loan = null, saveTarget = g.target;
+      if (ln) {
+        var upPct = Math.min(100, ln.downPct + ln.costPct);
+        saveTarget = g.target * upPct / 100;
+        var price = g.target * infl, loanAmt = price * (1 - ln.downPct / 100), pay = pmt(loanAmt, ln.rate, ln.term);
+        loan = { type: ln.type, downPct: ln.downPct, costPct: ln.costPct, rate: ln.rate, term: ln.term,
+                 price: price, loanAmount: loanAmt, payment: pay, paymentToday: pay / infl,
+                 incomeNeededToday: pay / infl / PAY_RATIO, overCap: ln.type === 'pagibig' && loanAmt > PAGIBIG_MAX };
+      }
+      var Tf = isRet ? saveTarget : saveTarget * infl; // retirement target is entered in future pesos
+      var r = override ? g.growth / 100 : band.ret / 100;           // quoted (nominal) growth
+      // Retirement is read in today's pesos: the lump sum grows at the real return, and each flat monthly addition
+      // loses buying power to inflation. That equals the nominal projection divided by the inflation factor.
+      var up = isRet ? infl : 1;
+      var projNom = fv(g.saved, g.monthly, r, y);
+      var proj = projNom, projCalc = projNom / up;
       var rr = reqReturn(g.saved, g.monthly, Tf, y);
       var rows = [-2, 0, 2].map(function (d) {
-        var rate = Math.max(0, r + d / 100);
-        return { label: d < 0 ? 'Cautious' : d > 0 ? 'Optimistic' : 'Your profile', rate: rate,
-                 projected: fv(g.saved, g.monthly, rate, y), needMonthly: reqMonthly(g.saved, Tf, rate, y) };
+        var rate = Math.max(0, r + d / 100), p = fv(g.saved, g.monthly, rate, y);
+        return { label: d < 0 ? 'Cautious' : d > 0 ? 'Optimistic' : 'Your profile', rate: rate, realRate: (1 + rate) / (1 + inflPct / 100) - 1,
+                 projected: p, projectedToday: p / up, needMonthly: reqMonthly(g.saved, Tf, rate, y) };
       });
       var ratio = proj / Tf;
-      goal = { futureTarget: Tf, projected: proj, ratio: ratio, reqReturn: rr, rows: rows,
+      goal = { loan: loan, inflFactor: infl, draw: isRet ? { rate: DRAW_RATE, targetMonthly: Tf * DRAW_RATE / 12, projectedMonthly: proj * DRAW_RATE / 12 } : null, targetIsFuture: isRet, todayValue: Tf / infl, rate: r, inflation: inflPct, growthOverride: override, realReturn: (1 + r) / (1 + inflPct / 100) - 1, realBasis: isRet, projectedToday: projCalc, futureTarget: Tf, projected: proj, ratio: ratio, reqReturn: rr, rows: rows,
                status: ratio >= 1 ? 'on' : ratio >= 0.8 ? 'close' : 'behind',
                needMonthly: reqMonthly(g.saved, Tf, r, y) };
     }
@@ -319,7 +363,7 @@ var RP = (function () {
       [/^You are willing/, 'over_willing'], [/^Your situation can handle/, 'under_willing'], [/^Money needed within/, 'short_horizon'],
       [/^You may need this money/, 'liquidity'], [/^You said you would hold/, 'behavior_gap'], [/^Your answers on acceptable/, 'conflict'],
       [/^Emergency money/, 'efund_goal'], [/^This goal cannot/, 'goal_unreachable'], [/Above 12% is not a plan/, 'goal_over12'],
-      [/^At your current saving/, 'goal_gap']
+      [/^At your current saving/, 'goal_gap'], [/^The loan is above/, 'loan_cap'], [/^Your growth assumption/, 'growth_high'], [/^Lenders count/, 'loan_debt']
     ];
     function add(sev, text) {
       var code = 'other';
@@ -338,12 +382,17 @@ var RP = (function () {
     if (inp.liquidity === 'likely') add('med', 'You may need this money before the goal date. Keep part of it easy to withdraw.');
     if (ap.adj < 0) add('note', 'You said you would hold through a drop, but you sold in the last one. Your past behavior counts more, so your risk appetite score was lowered by 10.');
     if (Math.abs(Number(inp.appetite.q2) - Number(inp.appetite.q4)) >= 2) add('note', 'Your answers on acceptable losses and on what matters most point in different directions. Revisit both before relying on this result.');
-    if (g.name === 'Emergency fund') add('note', 'Emergency money belongs in safe, liquid places. Treat the growth profile above as not applying to this goal.');
     if (goal) {
-      var cr = goal.reqReturn;
-      if (cr === null) add('high', 'This goal cannot be reached at any realistic return with these inputs. At your profile\'s assumed return you would need about ' + money(goal.needMonthly) + ' a month. You can also lengthen the time or lower the target.');
-      else if (cr > 0.12) add('high', 'At your current saving the goal needs about ' + pct(cr) + ' a year. Above 12% is not a plan. Change the target, the time or the monthly amount (about ' + money(goal.needMonthly) + ' a month at your profile\'s return).');
-      else if (cr * 100 > band.ret + 1.5) add(g.priority === 'essential' ? 'high' : 'med', 'At your current saving the goal needs about ' + pct(cr) + ' a year, above the ' + pct(band.ret / 100) + ' assumed for your profile. Adding to your monthly saving (about ' + money(goal.needMonthly) + ') is safer than taking more risk.');
+      var mu = '';
+      var cr = goal.reqReturn, rtxt = goal.growthOverride ? 'the growth you entered' : 'your profile\'s return';
+      if (goal.growthOverride && goal.rate * 100 > band.ret + 2) add('note', 'Your growth assumption of ' + pct(goal.rate) + ' is above the ' + pct(band.ret / 100) + ' used for your profile. Higher returns come with bigger drops, so test the plan at a lower rate too.');
+      if (cr === null) add('high', 'This goal cannot be reached at any realistic return with these inputs. At ' + rtxt + ' you would need about ' + money(goal.needMonthly) + ' a month in total, and you add ' + money(g.monthly) + ' now. You can also lengthen the time or lower the target.');
+      else if (cr > 0.12) add('high', 'At your current saving the goal needs about ' + pct(cr) + ' a year. Above 12% is not a plan. Change the target, the time or the monthly amount (about ' + money(goal.needMonthly) + ' a month in total at ' + rtxt + ', and you add ' + money(g.monthly) + ' now).');
+      else if (cr * 100 > goal.rate * 100 + 1.5) add(g.priority === 'essential' ? 'high' : 'med', 'At your current saving the goal needs about ' + pct(cr) + ' a year, above the ' + pct(goal.rate) + ' assumed' + (goal.growthOverride ? '' : ' for your profile') + '. Raising your monthly saving to about ' + money(goal.needMonthly) + ' (you add ' + money(g.monthly) + ' now) is safer than taking more risk.');
+    }
+    if (goal && goal.loan) {
+      if (goal.loan.overCap) add('med', 'The loan is above the Pag-IBIG ceiling of ' + money(PAGIBIG_MAX) + ' per borrower. Raise the down payment, lower the price, or check a bank loan for the balance.');
+      if (L.debt !== 'none') add('note', 'Lenders count your existing debt payments when they test whether you can afford a home loan, so paying debt down first can raise the loan you qualify for.');
     }
     var order = { high: 0, med: 1, note: 2 };
     flags.sort(function (a, b) { return order[a.sev] - order[b.sev]; });
@@ -353,7 +402,7 @@ var RP = (function () {
              badYear: [band.bad[0], band.bad[1]] };
   }
 
-  return { BANDS: BANDS, LIFE: LIFE, APPETITE: APPETITE, GOALS: GOALS, PRIORITIES: PRIORITIES, LIQ: LIQ,
+  return { BANDS: BANDS, LIFE: LIFE, APPETITE: APPETITE, GOALS: GOALS, PRIORITIES: PRIORITIES, LIQ: LIQ, LOAN: LOAN,
            evaluate: evaluate, money: money, pct: pct, bandIndex: bandIndex, fv: fv };
 })();
 
@@ -362,17 +411,17 @@ var RP = (function () {
 <script>
 (function () {
   /* ---- Edit these three values before you publish (see SETUP.md) ---- */
-var CONFIG = {
-    ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbxPcbYbyJIwVlALG92FlFWA3JkRrlixP1E7mvIMyR_EmimvUkjhrlUmhzqxcDCLB1qVnA/exec',            // paste your Google Apps Script web app URL here
-    OWNER_NAME: 'Jayson Agena',     // shown in the privacy line and footer
-    CONTACT_EMAIL: 'jsonagena03@gmail.com', // where people write to remove their data
+  var CONFIG = {
+    ENDPOINT_URL: '',            // paste your Google Apps Script web app URL here
+    OWNER_NAME: 'Your Name',     // shown in the privacy line and footer
+    CONTACT_EMAIL: 'you@example.com', // where people write to remove their data
     ASSUMPTIONS: { inflation: 4, returns: [4.5, 5.5, 7, 8.5, 10] }
   };
 
   var $ = function (s) { return document.querySelector(s); };
   var state = { leadSent: false, lastText: '' };
   var SAMPLE = {
-    g_name: 'Home or property', g_target: 1500000, g_saved: 150000, g_monthly: 12000, g_priority: 'important',
+    g_name: 'Home or property', g_loan: 'pagibig', g_target: 1500000, g_saved: 150000, g_monthly: 12000, g_priority: 'important',
     h_years: 8, h_liq: 'no',
     life: { income: 'stable', emerg: '3to6', debt: 'none', dep: '0', ins: 'partial', save: '15to30' },
     q: { q1: 3, q2: 3, q3: 2, q4: 3, q5: 2, q6: 2 }
@@ -391,6 +440,13 @@ var CONFIG = {
     h += '<div class="card"><h2>1. Your goal</h2><p class="hint">One goal at a time gives the clearest answer.</p><div class="fields">' +
       selectHtml('g_name', 'What are you saving for?', RP.GOALS.map(function (g) { return [g, g]; })) +
       numHtml('g_target', 'Target amount, in today’s pesos', 'e.g. 1500000', 10000, 0, 1000000000) +
+      '<div id="retBox" class="fields" hidden><p class="hint" style="margin:0">For retirement, enter the target as the amount you expect to need at retirement, not in today\u2019s pesos. Growth is compounded after inflation (the real return), and your monthly saving stays the same every month, so inflation reduces what each addition is worth. Leave growth blank to use your profile\u2019s rate.</p><div class="row2">' +
+      numHtml('g_infl', 'Inflation rate (% a year)', '4', 0.5, 0, 20) + numHtml('g_growth', 'Portfolio growth (% a year)', 'Your profile\u2019s rate', 0.5, 0, 30) + '</div></div>' +
+      '<div id="loanBox" class="fields" hidden>' +
+      selectHtml('g_loan', 'How will you pay for the property? (enter the property price above)', [['none', 'Cash only'], ['pagibig', 'Pag-IBIG loan'], ['bank', 'Bank loan']]) +
+      '<div id="loanFields" class="fields" hidden><p class="hint" style="margin:0">With a loan, you save the down payment and costs. The loan covers the rest. Rates change often, so edit these to match your quote.</p>' +
+      '<div class="row2">' + numHtml('g_down', 'Down payment (% of price)', '10', 1, 0, 95) + numHtml('g_fees', 'Fees and move-in costs (% of price)', '5', 0.5, 0, 20) + '</div>' +
+      '<div class="row2">' + numHtml('g_rate', 'Loan interest (% a year)', '5.75', 0.25, 0, 25) + numHtml('g_term', 'Loan term (years)', '30', 1, 1, 30) + '</div></div></div>' +
       '<div class="row2">' + numHtml('g_saved', 'Saved so far (₱)', '0', 5000, 0, 1000000000) + numHtml('g_monthly', 'Added each month (₱)', '0', 500, 0, 100000000) + '</div>' +
       selectHtml('g_priority', 'How important is it?', RP.PRIORITIES) + '</div></div>';
     h += '<div class="card"><h2>2. Time horizon</h2><p class="hint">When do you need the money?</p><div class="fields">' +
@@ -410,10 +466,30 @@ var CONFIG = {
     });
     h += '</div></div>';
     $('#form').innerHTML = h;
+    $('#g_loan').value = 'none';
+    $('#g_infl').value = CONFIG.ASSUMPTIONS.inflation;
+  }
+
+  function syncLoan(prefill) {
+    var home = $('#g_name').value === 'Home or property';
+    $('#loanBox').hidden = !home;
+    var isRet = $('#g_name').value === 'Retirement';
+    $('#retBox').hidden = !isRet;
+    var lab = document.querySelector('.f[data-for="g_target"] label');
+    if (lab) lab.textContent = isRet ? 'Target amount at retirement, in future pesos' : 'Target amount, in today\u2019s pesos';
+    var lm = document.querySelector('.f[data-for="g_monthly"] label');
+    if (lm) lm.textContent = isRet ? 'Added each month (₱, the same amount every month)' : 'Added each month (₱)';
+    var t = $('#g_loan').value, on = home && (t === 'pagibig' || t === 'bank');
+    $('#loanFields').hidden = !on;
+    if (on && prefill) {
+      var d = RP.LOAN[t];
+      $('#g_down').value = d.down; $('#g_fees').value = d.fees; $('#g_rate').value = d.rate; $('#g_term').value = d.term;
+    }
   }
 
   function fillSample() {
-    ['g_name', 'g_target', 'g_saved', 'g_monthly', 'g_priority', 'h_years', 'h_liq'].forEach(function (id) { $('#' + id).value = SAMPLE[id]; });
+    ['g_name', 'g_loan', 'g_target', 'g_saved', 'g_monthly', 'g_priority', 'h_years', 'h_liq'].forEach(function (id) { $('#' + id).value = SAMPLE[id]; });
+    syncLoan(true);
     Object.keys(SAMPLE.life).forEach(function (k) { $('#l_' + k).value = SAMPLE.life[k]; });
     Object.keys(SAMPLE.q).forEach(function (k) { var r = document.querySelector('input[name="' + k + '"][value="' + SAMPLE.q[k] + '"]'); if (r) r.checked = true; });
     clearBad(); $('#formErr').hidden = true;
@@ -421,12 +497,24 @@ var CONFIG = {
 
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
 
+  function retNum(id) {
+    if ($('#g_name').value !== 'Retirement' || $(id).value === '') return null;
+    var v = parseFloat($(id).value); return isFinite(v) ? v : null;
+  }
+
+  function loanInput() {
+    var t = $('#g_loan').value;
+    if ($('#g_name').value !== 'Home or property' || (t !== 'pagibig' && t !== 'bank')) return { type: 'none' };
+    return { type: t, downPct: num('#g_down'), costPct: num('#g_fees'), rate: num('#g_rate'), term: num('#g_term') };
+  }
+
   function read() {
     var life = {}, app = {};
     Object.keys(RP.LIFE).forEach(function (k) { life[k] = $('#l_' + k).value; });
     RP.APPETITE.forEach(function (q) { var c = document.querySelector('input[name="' + q.id + '"]:checked'); app[q.id] = c ? c.value : 2; });
     return {
-      goal: { name: $('#g_name').value, target: num('#g_target'), saved: num('#g_saved'), monthly: num('#g_monthly'), priority: $('#g_priority').value },
+      goal: { name: $('#g_name').value, target: num('#g_target'), saved: num('#g_saved'), monthly: num('#g_monthly'), priority: $('#g_priority').value,
+        loan: loanInput(), inflation: retNum('#g_infl'), growth: retNum('#g_growth') },
       years: num('#h_years'), liquidity: $('#h_liq').value, life: life, appetite: app, assumptions: CONFIG.ASSUMPTIONS
     };
   }
@@ -444,6 +532,19 @@ var CONFIG = {
     else if (tg > 1e9) { bad.push('g_target'); notes.push('Target: enter an amount up to \u20B11,000,000,000.'); }
     if (sv < 0 || sv > 1e9) { bad.push('g_saved'); notes.push('Saved so far: enter an amount from \u20B10 to \u20B11,000,000,000.'); }
     if (mo < 0 || mo > 1e8) { bad.push('g_monthly'); notes.push('Added each month: enter an amount from \u20B10 to \u20B1100,000,000.'); }
+    if ($('#g_name').value === 'Retirement') {
+      var inf = retNum('#g_infl'), gr = retNum('#g_growth');
+      if ($('#g_infl').value === '' || inf === null || inf < 0 || inf > 20) { bad.push('g_infl'); notes.push('Inflation: enter 0 to 20 percent a year.'); }
+      if ($('#g_growth').value !== '' && (gr === null || gr < 0 || gr > 30)) { bad.push('g_growth'); notes.push('Portfolio growth: enter 0 to 30 percent a year, or leave it blank.'); }
+    }
+    var ln = loanInput();
+    if (ln.type !== 'none') {
+      ['g_down', 'g_fees', 'g_rate', 'g_term'].forEach(function (id) { if ($('#' + id).value === '') bad.push(id); });
+      if (ln.downPct < 0 || ln.downPct > 95) { bad.push('g_down'); notes.push('Down payment: enter 0 to 95 percent.'); }
+      if (ln.costPct < 0 || ln.costPct > 20) { bad.push('g_fees'); notes.push('Fees and costs: enter 0 to 20 percent.'); }
+      if (ln.rate < 0 || ln.rate > 25) { bad.push('g_rate'); notes.push('Loan interest: enter 0 to 25 percent a year.'); }
+      if (ln.term < 1 || ln.term > 30) { bad.push('g_term'); notes.push('Loan term: enter 1 to 30 years.'); }
+    }
     if (!(yr > 0)) bad.push('h_years');
     else if (yr < 0.5 || yr > 60) {
       bad.push('h_years');
@@ -471,16 +572,20 @@ var CONFIG = {
   var TAG = { high: 'High', med: 'Medium', note: 'Note' };
 
   function meter(label, score, note) {
-    return '<div><div class="mh"><span>' + label + '</span><strong>' + Math.round(score) + '<small style="font-weight:400;color:var(--muted)"> / 100</small></strong></div>' +
-      '<div class="track" role="img" aria-label="' + label + ' ' + Math.round(score) + ' out of 100"><div class="fill" style="width:' + Math.round(score) + '%"></div></div><p class="mn">' + DESC(score) + '. ' + note + '</p></div>';
+    var lv = 'lv' + (RP.bandIndex(score) + 1);
+    return '<div class="' + lv + '"><div class="mh"><span>' + label + '</span><strong>' + Math.round(score) + '<small style="font-weight:400;color:var(--muted)"> / 100</small></strong></div>' +
+      '<div class="track" role="img" aria-label="' + label + ' ' + Math.round(score) + ' out of 100"><div class="fill" style="width:' + Math.round(score) + '%"></div></div><p class="mn"><span class="lvt">' + DESC(score) + '</span>. ' + note + '</p></div>';
   }
 
   function summaryText(r, inp) {
     var m = RP.money, p = RP.pct;
     var lines = ['Your Investor Profile Check', '', 'Profile: ' + r.band.name, r.band.blurb,
       'Willingness ' + Math.round(r.appetite) + ', Capacity ' + Math.round(r.capacity.score) + ', Horizon ' + Math.round(r.horizon) + ' (each out of 100)', '',
-      'Goal: ' + inp.goal.name + ', target ' + m(inp.goal.target) + ' in ' + inp.years + ' years, saved ' + m(inp.goal.saved) + ', adding ' + m(inp.goal.monthly) + ' a month'];
-    if (r.goal) lines.push('Projected at ' + p(r.band.ret / 100) + ' a year: ' + m(r.goal.projected) + ' against ' + m(r.goal.futureTarget) + ' needed (' + r.goal.status + ')');
+      'Goal: ' + inp.goal.name + ', target ' + m(inp.goal.target) + (inp.goal.name === 'Retirement' ? ' in future pesos' : ' in today\u2019s pesos') + ' in ' + inp.years + ' years, saved ' + m(inp.goal.saved) + ', adding ' + m(inp.goal.monthly) + ' a month'];
+    var L0 = r.goal && r.goal.loan;
+    if (r.goal && r.goal.draw) lines.push('Retirement: target ' + m(r.goal.futureTarget) + ' is about ' + m(r.goal.todayValue) + ' in today\u2019s pesos. A 4% draw is about ' + m(r.goal.draw.targetMonthly) + ' a month (about ' + m(r.goal.draw.targetMonthly / r.goal.inflFactor) + ' in today\u2019s pesos), first year only, before yearly inflation increases');
+    if (L0) lines.push('Loan: ' + RP.LOAN[L0.type].label + ', ' + L0.downPct + '% down, ' + L0.rate + '% for ' + L0.term + ' years. Cash needed at purchase ' + m(r.goal.futureTarget) + ', loan ' + m(L0.loanAmount) + ', monthly payment ' + m(L0.payment) + ' (about ' + m(L0.paymentToday) + ' in today\u2019s pesos), income needed about ' + m(L0.incomeNeededToday) + ' a month in today\u2019s pesos');
+    if (r.goal) lines.push('Projected at ' + p(r.goal.rate) + ' a year (inflation ' + r.goal.inflation + '%' + (r.goal.realBasis ? ', real return ' + p(r.goal.realReturn) + ', monthly saving stays flat' : '') + '): ' + (r.goal.realBasis ? m(r.goal.projectedToday) + ' in today\u2019s pesos against ' + m(r.goal.todayValue) + ' needed (' + r.goal.status + ')' : m(r.goal.projected) + ' against ' + m(r.goal.futureTarget) + ' needed (' + r.goal.status + ')'));
     lines.push('');
     if (r.flags.length) { lines.push('Red flags and notes:'); r.flags.forEach(function (f) { lines.push('- [' + TAG[f.sev] + '] ' + f.text); }); }
     else lines.push('No red flags from your answers.');
@@ -488,12 +593,28 @@ var CONFIG = {
     return lines.join('\n');
   }
 
+  function drawNote(g) {
+    return '<p class="fine" style="margin-top:6px">The monthly draw is 4% of the target a year, divided by 12, in pesos at retirement. It covers the first year only. The 4% rule assumes you raise the amount with inflation each year (' + g.inflation + '% here) and that your portfolio keeps earning more than inflation while you draw. This tool does not model the retirement years themselves. The rule suits a retirement of about 30 years, so lower it if you retire early.</p>';
+  }
+
+  function loanHtml(L, monthly) {
+    var m = RP.money, name = RP.LOAN[L.type].label, diff = L.paymentToday - monthly;
+    return '<h3 style="margin:14px 0 8px;font-size:15px;font-family:inherit;color:var(--muted)">After you buy: the loan (' + name + ')</h3>' +
+      '<div class="kv k6"><div><span>Property price at purchase</span><b>' + m(L.price) + '</b></div>' +
+      '<div><span>Loan amount (' + L.downPct + '% down)</span><b>' + m(L.loanAmount) + '</b></div>' +
+      '<div><span>Monthly payment at ' + L.rate + '% for ' + L.term + ' years</span><b>' + m(L.payment) + '</b><span style="margin-top:2px">about ' + m(L.paymentToday) + ' in today\u2019s pesos</span></div>' +
+      '<div><span>Income needed to qualify, in today\u2019s pesos</span><b>' + m(L.incomeNeededToday) + ' a month</b></div>' +
+      '<div><span>Payment vs what you save now</span><b>' + (diff > 0 ? m(diff) + ' more' : 'Covered') + '</b><span style="margin-top:2px">You add ' + m(monthly) + ' a month now, against ' + m(L.paymentToday) + ' (today\u2019s pesos)</span></div>' +
+      '<div><span>Total interest over ' + L.term + ' years</span><b>' + m(L.payment * L.term * 12 - L.loanAmount) + '</b></div></div>' +
+      '<p class="fine" style="margin-top:6px">The goal check above covers only the cash you need on the purchase date. The loan payments start after that, and the figures here are separate. The payment is in pesos at the purchase date. Lenders usually want the payment under about 35% of gross monthly income, so compare the income figure with yours today. The savings comparison assumes you would put your current monthly saving toward the payment. Rates can reprice after the fixed period, and lenders set their own rules. Check a current quote.</p>';
+  }
+
   function render(r, inp) {
     var m = RP.money, p = RP.pct, base = inp.goal.saved > 0 ? inp.goal.saved : 100000;
     var h = '<div class="res">';
-    h += '<div><h2>Your profile</h2><div class="profile-name">' + r.band.name + '</div><p style="margin:0">' + r.band.blurb + '</p>' +
-      '<div class="scale" aria-hidden="true">' + RP.BANDS.map(function (b, i) { return '<div class="seg' + (i === r.bandIndex ? ' on' : '') + '"></div>'; }).join('') + '</div>' +
-      '<div class="scale-labels" aria-hidden="true"><span>Conservative</span><span>Mod. conservative</span><span>Balanced</span><span>Growth</span><span>Aggressive</span></div>' +
+    h += '<div><h2>Your profile</h2><div class="profile-name bd' + (r.bandIndex + 1) + '">' + r.band.name + '</div><p style="margin:0">' + r.band.blurb + '</p>' +
+      '<div class="scale" aria-hidden="true">' + RP.BANDS.map(function (b, i) { return '<div class="seg bd' + (i + 1) + (i === r.bandIndex ? ' on' : '') + '"></div>'; }).join('') + '</div>' +
+      '<div class="scale-labels" aria-hidden="true">' + ['Conservative', 'Mod. conservative', 'Balanced', 'Growth', 'Aggressive'].map(function (n, i) { return '<span class="lbl bd' + (i + 1) + (i === r.bandIndex ? ' on' : '') + '">' + n + '</span>'; }).join('') + '</div>' +
       '<p class="limit"><b>What sets it:</b> ' + LIMIT[r.limiting] + '</p>' +
       '<p class="fine" style="margin-top:8px">A bad year at this profile might look like ' + r.badYear[0] + '% to ' + r.badYear[1] + '%. On ' + m(base) + ' that is a drop of about ' + m(Math.abs(r.badYear[1]) / 100 * base) + ' to ' + m(Math.abs(r.badYear[0]) / 100 * base) + '. Illustrative, not a limit.</p></div>';
     h += '<div class="meters"><h2>Three lenses</h2>' +
@@ -502,14 +623,19 @@ var CONFIG = {
       meter('Time horizon', r.horizon, 'Longer time gives room to recover.') + '</div>';
     if (r.goal) {
       var g = r.goal, pill = { on: 'On track', close: 'Close', behind: 'Behind' }[g.status];
-      h += '<div><h2>Goal check: ' + inp.goal.name + ' <span class="pill ' + g.status + '">' + pill + '</span></h2>' +
-        '<div class="kv"><div><span>Target in future pesos</span><b>' + m(g.futureTarget) + '</b></div>' +
-        '<div><span>Projected at ' + p(r.band.ret / 100) + '</span><b>' + m(g.projected) + '</b></div>' +
-        '<div><span>Return your saving needs</span><b>' + (g.reqReturn === null ? 'Over 30%' : p(g.reqReturn)) + '</b></div>' +
-        '<div><span>Monthly needed at your profile</span><b>' + m(g.needMonthly) + '</b></div></div>' +
-        '<div class="tw"><table><thead><tr><th>Scenario</th><th>Return</th><th>Projected</th><th>Monthly needed</th></tr></thead><tbody>' +
-        g.rows.map(function (x) { return '<tr><td>' + x.label + '</td><td>' + p(x.rate) + '</td><td>' + m(x.projected) + '</td><td>' + m(x.needMonthly) + '</td></tr>'; }).join('') +
-        '</tbody></table></div><p class="fine" style="margin-top:8px">Assumes ' + inp.assumptions.inflation + '% inflation, so the target keeps its buying power, and ' + p(r.band.ret / 100) + ' a year for your profile. Illustrative, not a forecast.</p></div>';
+      h += '<div class="full"><h2>Goal check: ' + inp.goal.name + ' <span class="pill ' + g.status + '">' + pill + '</span></h2>' +
+        '<div class="kv' + (g.draw ? ' k6' : '') + '"><div><span>' + (g.loan ? 'Cash needed at purchase (down payment and costs)' : 'Target in future pesos') + '</span><b>' + m(g.futureTarget) + '</b>' + (g.loan ? '<span style="margin-top:2px">' + g.loan.downPct + '% down + ' + g.loan.costPct + '% costs on a ' + m(g.loan.price) + ' property</span>' : '') + (g.realBasis ? '<span style="margin-top:2px">about ' + m(g.todayValue) + ' in today\u2019s pesos</span>' : '') + '</div>' +
+        (g.realBasis ? '<div><span>Real return (growth minus inflation)</span><b>' + p(g.realReturn) + '</b><span style="margin-top:2px">' + p(g.rate) + ' growth, ' + g.inflation + '% inflation</span></div>' : '') +
+        '<div><span>Projected ' + (g.realBasis ? 'in today\u2019s pesos ' : '') + 'at ' + p(g.rate) + '</span><b>' + m(g.realBasis ? g.projectedToday : g.projected) + '</b>' + (g.loan ? '<span style="margin-top:2px">' + (g.projected >= g.futureTarget ? m(g.projected - g.futureTarget) + ' more than the cash needed' : m(g.futureTarget - g.projected) + ' short of the cash needed') + '</span>' : '') + '</div>' +
+        '<div><span>Minimum return needed' + (g.realBasis ? ', after inflation' : '') + '</span><b>' + (g.reqReturn === null ? 'Over 30%' : g.realBasis ? (g.reqReturn === 0 ? 'Already met' : p((1 + g.reqReturn) / (1 + g.inflation / 100) - 1)) : (g.reqReturn === 0 ? 'Already met' : p(g.reqReturn))) + '</b>' + (g.loan && g.reqReturn === 0 ? '<span style="margin-top:2px">Your savings already cover the cash needed</span>' : '') + (g.realBasis && g.reqReturn ? '<span style="margin-top:2px">' + p(g.reqReturn) + ' before inflation</span>' : '') + '</div>' +
+        '<div><span>' + (g.realBasis ? 'Total monthly needed, the same amount every month' : 'Total monthly needed at your profile') + '</span><b>' + (g.needMonthly > 0 ? m(g.needMonthly) : 'None needed') + '</b><span style="margin-top:2px">' + (g.needMonthly > inp.goal.monthly ? 'You add ' + m(inp.goal.monthly) + ', so add ' + m(g.needMonthly - inp.goal.monthly) + ' more' : g.needMonthly > 0 ? 'Your ' + m(inp.goal.monthly) + ' covers it' : 'Your savings already cover it') + '</span></div>' +
+        (g.draw ? '<div><span>If already retired: monthly draw at 4% of the target</span><b>' + m(g.draw.targetMonthly) + '</b><span style="margin-top:2px">about ' + m(g.draw.targetMonthly / g.inflFactor) + ' in today\u2019s pesos</span></div>' : '') + '</div>' +
+        '<div class="tw"><table><thead><tr><th>Scenario</th><th>' + (g.realBasis ? 'Growth (real)' : 'Return') + '</th><th>Projected' + (g.realBasis ? ' (today\u2019s pesos)' : '') + '</th><th>Total monthly needed' + (g.realBasis ? ' (flat)' : '') + '</th><th>Extra monthly needed</th></tr></thead><tbody>' +
+        g.rows.map(function (x) { return '<tr><td>' + x.label + '</td><td>' + p(x.rate) + (g.realBasis ? ' (' + p(x.realRate) + ')' : '') + '</td><td>' + m(g.realBasis ? x.projectedToday : x.projected) + '</td><td>' + m(x.needMonthly) + '</td><td>' + m(Math.max(0, x.needMonthly - inp.goal.monthly)) + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="fine" style="margin-top:8px">' + (g.realBasis
+          ? 'Retirement is compounded at the real return of ' + p(g.realReturn) + ' (' + p(g.rate) + ' growth' + (g.growthOverride ? ', as you entered' : ' for your profile') + ' after ' + g.inflation + '% inflation), so the projection is shown in today\u2019s pesos. Your target is in future pesos, so it is not inflated again, and its today\u2019s value is shown beside it. Your monthly saving stays the same every month, so inflation reduces what each addition is worth. That is already included.'
+          : 'Assumes ' + g.inflation + '% inflation, so the target keeps its buying power, and ' + p(g.rate) + ' a year for your profile. After inflation that is about ' + p(g.realReturn) + ' a year in real terms.') + ' Illustrative, not a forecast.</p>' +
+        (g.draw ? drawNote(g) : '') + (g.loan ? loanHtml(g.loan, inp.goal.monthly) : '') + '</div>';
     }
     h += '<div><h2>Red flags and notes</h2><ul class="flags">' +
       (r.flags.length ? r.flags.map(function (f) { return '<li class="' + f.sev + '"><span class="tag">' + TAG[f.sev] + '</span><span>' + f.text + '</span></li>'; }).join('')
@@ -519,11 +645,12 @@ var CONFIG = {
       '<li>Write your goal as an amount and a date. Review it once a year or after a big life change.</li>' +
       '<li>Decide now what you will do in a 20% drop, so you are not deciding in the moment.</li>' +
       '<li>Take this summary to a licensed adviser for product choices. This tool does not pick any.</li></ol></div>';
-    h += '<div class="actions"><button class="btn" type="button" id="copyBtn">Copy summary</button></div><div id="copyOut"></div>';
-    h += '<details class="how"><summary>How the score works</summary>' +
+    h += '<div class="actions full"><button class="btn" type="button" id="copyBtn">Copy summary</button></div><div id="copyOut" class="full"></div>';
+    h += '<details class="how full"><summary>How the score works</summary>' +
       '<p><b>Willingness</b> is the average of six answers about losses, experience and priorities, scaled 0 to 100. If you sold in the last drop but say you would hold, it drops 10 points.</p>' +
       '<p><b>Capacity</b> adds points for emergency fund (25), no high-interest debt (20), stable income (20), saving rate (15), few dependents (10) and insurance (10). With under 1 month of savings or heavy debt it is capped at 30, and with 1 to 3 months it is capped at 60.</p>' +
       '<p><b>Horizon</b> maps years to 0 to 100 (5 years is 40, 10 years is 70, 20 or more is 100), minus points if you may withdraw early.</p>' +
+      '<p><b>Home loans</b>: with a loan, the savings goal is the down payment plus fees. The monthly payment uses standard amortization, and the income needed assumes a payment of 35% of gross monthly income.</p>' +
       '<p><b>Profile</b> follows the lowest of willingness, capacity and horizon plus 15. Bands: under 25 Conservative, 25 to 44 Moderately conservative, 45 to 64 Balanced, 65 to 84 Growth, 85 or more Aggressive.</p></details></div>';
     $('#results').innerHTML = h;
   }
@@ -596,7 +723,10 @@ var CONFIG = {
     else if (id === 'sampleBtn') { fillSample(); }
   });
   document.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('.f.bad'); if (f) f.classList.remove('bad'); });
-  document.addEventListener('change', function (e) { var f = e.target.closest && e.target.closest('.f.bad'); if (f) f.classList.remove('bad'); });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'g_name') syncLoan(false);
+    else if (e.target.id === 'g_loan') syncLoan(true);
+    var f = e.target.closest && e.target.closest('.f.bad'); if (f) f.classList.remove('bad'); });
 
   $('#privacy').textContent = 'We use your email only to send your result and occasional money-planning tips. We keep your email, your profile and scores, and your goal type. The amounts you entered are used to work out your result and appear in the emailed summary. We do not sell your data. To unsubscribe or have your data removed, email ' + CONFIG.CONTACT_EMAIL + '. This site is run by ' + CONFIG.OWNER_NAME + '.';
   $('#foot').textContent = 'Run by ' + CONFIG.OWNER_NAME + '. Educational tool only. Not investment advice.';
