@@ -53,30 +53,30 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;l
 </header>
 
 <style>
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
-.stack{display:grid;gap:16px;padding-bottom:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.stack{display:grid;gap:16px;padding-bottom:28px;grid-template-columns:minmax(0,1fr)}
 .card h2{font-size:19px;margin-bottom:4px}
 .hint{margin:0 0 14px;color:var(--muted);font-size:13px}
-.fields{display:grid;gap:14px}
+.fields{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .f label.l,.f legend{display:block;font-weight:500;font-size:14px;margin-bottom:5px;padding:0}
 .f select,.f input[type=number],.f input[type=email],.f input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:42px}
 .f fieldset{border:0;margin:0;padding:0;min-width:0}
 .f.bad select,.f.bad input,.f.bad .opt{border-color:var(--high)}
 .f.bad>label.l,.f.bad legend{color:var(--high)}
-.opts{display:grid;gap:6px}
+.opts{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--bg);font-size:14px}
 .opt:has(input:checked){border-color:var(--accent);background:var(--track)}
 .opt input{margin-top:3px;accent-color:var(--accent)}
 .row2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
 @media (max-width:480px){.row2{grid-template-columns:1fr}}
-.cta{display:grid;gap:10px;justify-items:start}
+.cta{display:grid;gap:10px;justify-items:start;grid-template-columns:minmax(0,1fr)}
 .cta .fine{margin:0}
 .err{margin:0;color:var(--high);font-size:14px;font-weight:500}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
 .chk input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .demo{padding:8px 10px;border-radius:6px;background:var(--med-bg);color:var(--med);font-size:13px;font-weight:500;margin:0 0 12px}
-.emailform{display:grid;gap:12px}
+.emailform{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 </style>
 <main class="wrap">
   <div id="formView" class="stack">
@@ -109,7 +109,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;l
 </main>
 
 <style>
-.res{display:grid;gap:22px}
+.res{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 .res h2{font-size:15px;font-weight:600;font-family:var(--body);color:var(--muted);letter-spacing:0}
 .profile-name{font-family:var(--display);font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.1;margin:2px 0 6px}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 4px}
@@ -117,8 +117,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;l
 .seg.on{background:var(--accent)}
 .scale-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;color:var(--muted);line-height:1.2}
 .scale-labels span:nth-child(1){text-align:left}.scale-labels span:nth-child(5){text-align:right}.scale-labels span:not(:first-child):not(:last-child){text-align:center}
+@media (max-width:520px){.scale-labels{display:flex;justify-content:space-between}.scale-labels span:nth-child(2),.scale-labels span:nth-child(3),.scale-labels span:nth-child(4){display:none}}
 .limit{margin:10px 0 0;font-size:14px}
-.meters{display:grid;gap:14px}
+.meters{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .mh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500}
 .mh strong{font-variant-numeric:tabular-nums;font-size:16px}
 .track{height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin:5px 0 3px}
@@ -128,15 +129,15 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
 th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:500;color:var(--muted);font-size:12px}
-.tw{overflow-x:auto}
+.tw{overflow-x:auto;max-width:100%}
 .kv{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 14px}
 .kv div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 .kv span{display:block;font-size:12px;color:var(--muted)}
-.kv b{font-size:17px;font-variant-numeric:tabular-nums}
+.kv b{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
 .pill.on{background:var(--ok-bg);color:var(--ok)}.pill.close{background:var(--med-bg);color:var(--med)}.pill.behind{background:var(--high-bg);color:var(--high)}
-.flags{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.flags li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;border-radius:8px;font-size:14px;border-left:4px solid}
+.flags{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.flags li{display:grid;grid-template-columns:auto minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:10px 12px;border-radius:8px;font-size:14px;border-left:4px solid}
 .flags .tag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px;min-width:52px}
 .flags .high{background:var(--high-bg);border-color:var(--high)}.flags .high .tag{color:var(--high)}
 .flags .med{background:var(--med-bg);border-color:var(--med)}.flags .med .tag{color:var(--med)}
@@ -265,8 +266,9 @@ var RP = (function () {
   function scoreCapacity(life) {
     var total = 0, parts = {};
     for (var k in LIFE) { parts[k] = ptsOf(k, life[k]); total += parts[k]; }
-    var capped = (life.emerg === 'lt1' || life.debt === 'heavy') && total > 30;
-    return { score: capped ? 30 : total, raw: total, capped: capped, parts: parts };
+    var capValue = (life.emerg === 'lt1' || life.debt === 'heavy') ? 30 : (life.emerg === '1to3' ? 60 : 100);
+    var capped = total > capValue;
+    return { score: capped ? capValue : total, raw: total, capped: capped, capValue: capValue, parts: parts };
   }
 
   function scoreHorizon(years, liq) {
@@ -293,8 +295,8 @@ var RP = (function () {
     var band = bands[bi];
 
     var g = inp.goal, goal = null;
-    if (g.target > 0 && inp.years > 0) {
-      var y = Math.max(inp.years, 0.25);
+    if (g.target > 0 && g.target <= 1e9 && inp.years >= 0.5 && inp.years <= 60) {
+      var y = Math.max(0.5, Math.round(inp.years * 12) / 12); // whole months, so growth and inflation use the same period
       var Tf = g.target * Math.pow(1 + as.inflation / 100, y);
       var r = band.ret / 100;
       var proj = fv(g.saved, g.monthly, r, y);
@@ -360,7 +362,7 @@ var RP = (function () {
 <script>
 (function () {
   /* ---- Edit these three values before you publish (see SETUP.md) ---- */
-  var CONFIG = {
+var CONFIG = {
     ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbxPcbYbyJIwVlALG92FlFWA3JkRrlixP1E7mvIMyR_EmimvUkjhrlUmhzqxcDCLB1qVnA/exec',            // paste your Google Apps Script web app URL here
     OWNER_NAME: 'Jayson Agena',     // shown in the privacy line and footer
     CONTACT_EMAIL: 'jsonagena03@gmail.com', // where people write to remove their data
@@ -388,11 +390,11 @@ var RP = (function () {
     var h = '';
     h += '<div class="card"><h2>1. Your goal</h2><p class="hint">One goal at a time gives the clearest answer.</p><div class="fields">' +
       selectHtml('g_name', 'What are you saving for?', RP.GOALS.map(function (g) { return [g, g]; })) +
-      numHtml('g_target', 'Target amount, in today’s pesos', 'e.g. 1500000', 10000, 0) +
-      '<div class="row2">' + numHtml('g_saved', 'Saved so far (₱)', '0', 5000, 0) + numHtml('g_monthly', 'Added each month (₱)', '0', 500, 0) + '</div>' +
+      numHtml('g_target', 'Target amount, in today’s pesos', 'e.g. 1500000', 10000, 0, 1000000000) +
+      '<div class="row2">' + numHtml('g_saved', 'Saved so far (₱)', '0', 5000, 0, 1000000000) + numHtml('g_monthly', 'Added each month (₱)', '0', 500, 0, 100000000) + '</div>' +
       selectHtml('g_priority', 'How important is it?', RP.PRIORITIES) + '</div></div>';
     h += '<div class="card"><h2>2. Time horizon</h2><p class="hint">When do you need the money?</p><div class="fields">' +
-      numHtml('h_years', 'Years until you need it', 'e.g. 8', 1, 0.5, 60) +
+      numHtml('h_years', 'Years from now (not the year), 0.5 to 60', 'e.g. 8', 1, 0.5, 60) +
       selectHtml('h_liq', 'Might you need to withdraw before then?', RP.LIQ) + '</div></div>';
     h += '<div class="card"><h2>3. Your life setup</h2><p class="hint">This sets how much risk you can afford, whatever you feel.</p><div class="fields">';
     Object.keys(RP.LIFE).forEach(function (k) {
@@ -436,12 +438,22 @@ var RP = (function () {
     var bad = [];
     var need = ['g_name', 'g_priority', 'h_liq'].concat(Object.keys(RP.LIFE).map(function (k) { return 'l_' + k; }));
     need.forEach(function (id) { if (!$('#' + id).value) bad.push(id); });
-    if (!(num('#g_target') > 0)) bad.push('g_target');
-    if (!(num('#h_years') > 0)) bad.push('h_years');
+    var notes = [];
+    var tg = num('#g_target'), sv = num('#g_saved'), mo = num('#g_monthly'), yr = num('#h_years');
+    if (!(tg > 0)) bad.push('g_target');
+    else if (tg > 1e9) { bad.push('g_target'); notes.push('Target: enter an amount up to \u20B11,000,000,000.'); }
+    if (sv < 0 || sv > 1e9) { bad.push('g_saved'); notes.push('Saved so far: enter an amount from \u20B10 to \u20B11,000,000,000.'); }
+    if (mo < 0 || mo > 1e8) { bad.push('g_monthly'); notes.push('Added each month: enter an amount from \u20B10 to \u20B1100,000,000.'); }
+    if (!(yr > 0)) bad.push('h_years');
+    else if (yr < 0.5 || yr > 60) {
+      bad.push('h_years');
+      notes.push(yr >= 1900 ? 'Years: enter how many years from now (for example 25), not a calendar year.' : 'Years: enter a number from 0.5 to 60.');
+    }
     RP.APPETITE.forEach(function (q) { if (!document.querySelector('input[name="' + q.id + '"]:checked')) bad.push(q.id); });
     bad.forEach(function (id) { var n = document.querySelector('.f[data-for="' + id + '"]'); if (n) n.classList.add('bad'); });
     if (bad.length) {
-      var e = $('#formErr'); e.textContent = 'Please answer the ' + bad.length + ' highlighted question' + (bad.length > 1 ? 's' : '') + '.'; e.hidden = false;
+      var uniq = bad.filter(function (id, i) { return bad.indexOf(id) === i; });
+      var e = $('#formErr'); e.textContent = 'Please fix the ' + uniq.length + ' highlighted question' + (uniq.length > 1 ? 's' : '') + '.' + (notes.length ? ' ' + notes.join(' ') : ''); e.hidden = false;
       var first = document.querySelector('.f.bad');
       try { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { }
       return false;
@@ -486,7 +498,7 @@ var RP = (function () {
       '<p class="fine" style="margin-top:8px">A bad year at this profile might look like ' + r.badYear[0] + '% to ' + r.badYear[1] + '%. On ' + m(base) + ' that is a drop of about ' + m(Math.abs(r.badYear[1]) / 100 * base) + ' to ' + m(Math.abs(r.badYear[0]) / 100 * base) + '. Illustrative, not a limit.</p></div>';
     h += '<div class="meters"><h2>Three lenses</h2>' +
       meter('Willingness (risk appetite)', r.appetite, 'How you say you react to losses.') +
-      meter('Capacity (life setup)', r.capacity.score, r.capacity.capped ? 'Capped at 30 because of the emergency fund or debt answer.' : 'How much loss your finances can absorb.') +
+      meter('Capacity (life setup)', r.capacity.score, r.capacity.capped ? 'Capped at ' + r.capacity.capValue + ' because of your emergency fund or debt answer.' : 'How much loss your finances can absorb.') +
       meter('Time horizon', r.horizon, 'Longer time gives room to recover.') + '</div>';
     if (r.goal) {
       var g = r.goal, pill = { on: 'On track', close: 'Close', behind: 'Behind' }[g.status];
@@ -510,7 +522,7 @@ var RP = (function () {
     h += '<div class="actions"><button class="btn" type="button" id="copyBtn">Copy summary</button></div><div id="copyOut"></div>';
     h += '<details class="how"><summary>How the score works</summary>' +
       '<p><b>Willingness</b> is the average of six answers about losses, experience and priorities, scaled 0 to 100. If you sold in the last drop but say you would hold, it drops 10 points.</p>' +
-      '<p><b>Capacity</b> adds points for emergency fund (25), no high-interest debt (20), stable income (20), saving rate (15), few dependents (10) and insurance (10). With under 1 month of savings or heavy debt it is capped at 30.</p>' +
+      '<p><b>Capacity</b> adds points for emergency fund (25), no high-interest debt (20), stable income (20), saving rate (15), few dependents (10) and insurance (10). With under 1 month of savings or heavy debt it is capped at 30, and with 1 to 3 months it is capped at 60.</p>' +
       '<p><b>Horizon</b> maps years to 0 to 100 (5 years is 40, 10 years is 70, 20 or more is 100), minus points if you may withdraw early.</p>' +
       '<p><b>Profile</b> follows the lowest of willingness, capacity and horizon plus 15. Bands: under 25 Conservative, 25 to 44 Moderately conservative, 45 to 64 Balanced, 65 to 84 Growth, 85 or more Aggressive.</p></details></div>';
     $('#results').innerHTML = h;
