@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor Profile Check</title>
+<meta name="claude:search" content="A questionnaire that scores a person's risk appetite, risk capacity, time horizon and life setup. The visitor answers four short sections, clicks a button and sees an investor profile, a peso goal check and a list of red flags, with an optional box at the end to email themselves a copy. Also called a risk profiler or risk tolerance quiz. Starts blank, with a sample-answers button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Plan: calm planning desk. One centered column: questions, a call to action, an email step, then results. Deep green accent, paper neutrals. */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#16231f; --muted:#55665f; --line:#d8dfda;
+  --accent:#0e6b5c; --accent-ink:#ffffff; --track:#e3e9e5;
+  --high:#a3261f; --high-bg:#fbe7e4; --med:#8a5200; --med-bg:#fbf0db; --note:#33506b; --note-bg:#e7eef6; --ok:#1d6a39; --ok-bg:#e2f3e7;
+  --display:"Source Serif 4",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1613; --surface:#17211d; --ink:#e8f0ec; --muted:#9db1a8; --line:#2b3a34;
+  --accent:#4cc3ab; --accent-ink:#05201a; --track:#25322d;
+  --high:#ff9a90; --high-bg:#3d1d1a; --med:#f0b45c; --med-bg:#3a2d13; --note:#8dbbe4; --note-bg:#172a3b; --ok:#86d6a1; --ok-bg:#14301f;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1613; --surface:#17211d; --ink:#e8f0ec; --muted:#9db1a8; --line:#2b3a34;
+  --accent:#4cc3ab; --accent-ink:#05201a; --track:#25322d;
+  --high:#ff9a90; --high-bg:#3d1d1a; --med:#f0b45c; --med-bg:#3a2d13; --note:#8dbbe4; --note-bg:#172a3b; --ok:#86d6a1; --ok-bg:#14301f;
+  color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.top{padding:28px 0 8px}
+.top h1{font-size:clamp(26px,4vw,36px)}
+.top p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.disc{padding:10px 12px;border-left:3px solid var(--note);background:var(--note-bg);color:var(--ink)!important;font-size:13px;border-radius:0 6px 6px 0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+</style>
+<header class="wrap top">
+  <h1>Investor Profile Check</h1>
+  <p>Answer four short sections about your goal, your time, your life setup and your comfort with risk. It takes about 3 minutes.</p>
+  <p class="disc">Educational tool only. It is not investment advice, it names no products, and it does not replace a licensed adviser.</p>
+  <p style="font-size:13px"><button type="button" class="linkbtn" id="sampleBtn">Fill with sample answers</button></p>
+</header>
+
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.stack{display:grid;gap:16px;padding-bottom:28px}
+.card h2{font-size:19px;margin-bottom:4px}
+.hint{margin:0 0 14px;color:var(--muted);font-size:13px}
+.fields{display:grid;gap:14px}
+.f label.l,.f legend{display:block;font-weight:500;font-size:14px;margin-bottom:5px;padding:0}
+.f select,.f input[type=number],.f input[type=email],.f input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:42px}
+.f fieldset{border:0;margin:0;padding:0;min-width:0}
+.f.bad select,.f.bad input,.f.bad .opt{border-color:var(--high)}
+.f.bad>label.l,.f.bad legend{color:var(--high)}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--bg);font-size:14px}
+.opt:has(input:checked){border-color:var(--accent);background:var(--track)}
+.opt input{margin-top:3px;accent-color:var(--accent)}
+.row2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.cta{display:grid;gap:10px;justify-items:start}
+.cta .fine{margin:0}
+.err{margin:0;color:var(--high);font-size:14px;font-weight:500}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.demo{padding:8px 10px;border-radius:6px;background:var(--med-bg);color:var(--med);font-size:13px;font-weight:500;margin:0 0 12px}
+.emailform{display:grid;gap:12px}
+</style>
+<main class="wrap">
+  <div id="formView" class="stack">
+    <form id="form" autocomplete="off" class="stack" style="padding:0" onsubmit="return false"></form>
+    <div class="card cta">
+      <p class="err" id="formErr" role="alert" hidden></p>
+      <button type="button" class="btn" id="ctaBtn">See my results</button>
+      <p class="fine">Your result shows right away. Nothing is saved unless you ask for an email copy.</p>
+    </div>
+  </div>
+
+  <div id="resultView" class="stack" hidden>
+    <section id="results" class="card" aria-live="polite" aria-label="Your results"></section>
+    <section class="card" id="subCard" aria-labelledby="subTitle">
+      <h2 id="subTitle">Like your result? Get a copy by email.</h2>
+      <p class="hint">We will send this summary and occasional money-planning tips. Unsubscribe any time.</p>
+      <p class="demo" id="demoNote" hidden>Demo mode: emails are not being saved yet.</p>
+      <form id="subForm" class="emailform" novalidate>
+        <div class="f" id="emailField"><label class="l" for="e_email">Email address</label><input id="e_email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
+        <input class="hp" type="text" id="e_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="chk"><input type="checkbox" id="e_c1"><span>Yes, email me my result and occasional tips.</span></label>
+        <p class="fine" id="privacy"></p>
+        <p class="err" id="subErr" role="alert" hidden></p>
+        <div class="actions"><button type="submit" class="btn" id="subBtn">Email me a copy</button></div>
+      </form>
+      <p class="banner" id="subDone" hidden><span id="subDoneText"></span></p>
+    </section>
+    <div class="actions"><button type="button" class="btn alt" id="editBtn">Edit my answers</button><button type="button" class="btn alt" id="restartBtn">Start over</button></div>
+  </div>
+</main>
+
+<style>
+.res{display:grid;gap:22px}
+.res h2{font-size:15px;font-weight:600;font-family:var(--body);color:var(--muted);letter-spacing:0}
+.profile-name{font-family:var(--display);font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.1;margin:2px 0 6px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 4px}
+.seg{height:10px;border-radius:5px;background:var(--track)}
+.seg.on{background:var(--accent)}
+.scale-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;color:var(--muted);line-height:1.2}
+.scale-labels span:nth-child(1){text-align:left}.scale-labels span:nth-child(5){text-align:right}.scale-labels span:not(:first-child):not(:last-child){text-align:center}
+.limit{margin:10px 0 0;font-size:14px}
+.meters{display:grid;gap:14px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500}
+.mh strong{font-variant-numeric:tabular-nums;font-size:16px}
+.track{height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin:5px 0 3px}
+.fill{height:100%;background:var(--accent);border-radius:5px;transition:width .25s}
+.mn{margin:0;font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--muted);font-size:12px}
+.tw{overflow-x:auto}
+.kv{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 14px}
+.kv div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.kv span{display:block;font-size:12px;color:var(--muted)}
+.kv b{font-size:17px;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.pill.on{background:var(--ok-bg);color:var(--ok)}.pill.close{background:var(--med-bg);color:var(--med)}.pill.behind{background:var(--high-bg);color:var(--high)}
+.flags{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flags li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;border-radius:8px;font-size:14px;border-left:4px solid}
+.flags .tag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px;min-width:52px}
+.flags .high{background:var(--high-bg);border-color:var(--high)}.flags .high .tag{color:var(--high)}
+.flags .med{background:var(--med-bg);border-color:var(--med)}.flags .med .tag{color:var(--med)}
+.flags .note{background:var(--note-bg);border-color:var(--note)}.flags .note .tag{color:var(--note)}
+.flags .okk{background:var(--ok-bg);border-color:var(--ok)}.flags .okk .tag{color:var(--ok)}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:11px 18px;min-height:44px;cursor:pointer}
+button.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.btn:disabled{opacity:.6;cursor:default}
+#copyBox{width:100%;min-height:150px;font:12.5px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:10px}
+.fine{font-size:12.5px;color:var(--muted);margin:0}
+.banner{padding:10px 12px;border-radius:8px;font-size:14px;background:var(--note-bg);color:var(--ink);border-left:4px solid var(--note)}
+.banner.warn{background:var(--med-bg);border-color:var(--med)}
+details.how{border-top:1px solid var(--line);padding-top:12px;font-size:13.5px}
+details.how summary{cursor:pointer;font-weight:600}
+details.how p{margin:8px 0 0;color:var(--muted)}
+footer.wrap{padding:8px 20px 40px;color:var(--muted);font-size:12.5px}
+</style>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+var RP = (function () {
+  var BANDS = [
+    { key: 'cons',  name: 'Conservative',            min: 0,  ret: 4.5, bad: [-8, -3],   blurb: 'Protects what you have. Expect small swings and modest growth.' },
+    { key: 'mcons', name: 'Moderately conservative', min: 25, ret: 5.5, bad: [-14, -8],  blurb: 'Mostly steady, with a small share exposed to growth assets.' },
+    { key: 'bal',   name: 'Balanced',                min: 45, ret: 7.0, bad: [-22, -14], blurb: 'A middle path. You accept some bad years for steady long-run growth.' },
+    { key: 'grow',  name: 'Growth',                  min: 65, ret: 8.5, bad: [-32, -22], blurb: 'Growth first. You can sit through deep drops and long recoveries.' },
+    { key: 'agg',   name: 'Aggressive',              min: 85, ret: 10,  bad: [-45, -32], blurb: 'Maximum growth. Large losses are possible and you can absorb them.' }
+  ];
+
+  // [value, label, points]
+  var LIFE = {
+    income: { label: 'How stable is your income?', pts: 20, opts: [
+      ['stable', 'Steady salary or pension', 20], ['variable', 'Business, freelance or commission', 10], ['uncertain', 'Irregular or uncertain', 3]] },
+    emerg: { label: 'Emergency fund, in months of expenses', pts: 25, opts: [
+      ['lt1', 'Less than 1 month', 0], ['1to3', '1 to 3 months', 8], ['3to6', '3 to 6 months', 18], ['6p', 'More than 6 months', 25]] },
+    debt: { label: 'High-interest debt (cards, online loans)', pts: 20, opts: [
+      ['none', 'None', 20], ['some', 'Some, and I can pay it down', 8], ['heavy', 'Heavy or hard to pay', 0]] },
+    dep: { label: 'People who depend on your income', pts: 10, opts: [
+      ['0', 'None', 10], ['1to2', '1 to 2', 6], ['3p', '3 or more', 2]] },
+    ins: { label: 'Health, life and income insurance', pts: 10, opts: [
+      ['none', 'None', 0], ['partial', 'Some coverage', 5], ['good', 'Good coverage', 10]] },
+    save: { label: 'Share of income you save each month', pts: 15, opts: [
+      ['lt5', 'Under 5%', 2], ['5to15', '5% to 15%', 7], ['15to30', '15% to 30%', 12], ['30p', 'Over 30%', 15]] }
+  };
+
+  var APPETITE = [
+    { id: 'q1', label: 'Your investments fall 20% in three months. What do you do?', opts: [
+      [1, 'Sell everything'], [2, 'Sell some'], [3, 'Hold and wait'], [4, 'Buy more']] },
+    { id: 'q2', label: 'Which one-year result range would you accept on ₱100,000?', opts: [
+      [1, 'Gain ₱3,000 to ₱5,000, no loss'], [2, 'Lose ₱5,000 to gain ₱10,000'],
+      [3, 'Lose ₱15,000 to gain ₱20,000'], [4, 'Lose ₱30,000 to gain ₱40,000']] },
+    { id: 'q3', label: 'How much investing experience do you have?', opts: [
+      [1, 'None'], [2, 'Savings, time deposits or one fund'], [3, 'Funds or stocks for 1 to 3 years'], [4, 'Over 3 years, including a market drop']] },
+    { id: 'q4', label: 'What matters most to you?', opts: [
+      [1, 'Protecting what I have'], [2, 'Mostly protection, some growth'], [3, 'Mostly growth, some protection'], [4, 'Maximum growth']] },
+    { id: 'q5', label: 'A 10% loss on paper would make you...', opts: [
+      [1, 'Lose sleep and check daily'], [2, 'Feel uneasy'], [3, 'Accept it as normal'], [4, 'See it as a chance to buy']] },
+    { id: 'q6', label: 'In the last big market drop, what did you do?', opts: [
+      [1, 'Sold some or all'], [2, 'I was not investing'], [3, 'Held'], [4, 'Bought more']] }
+  ];
+
+  var GOALS = ['Retirement', 'Home or property', 'Wedding or major purchase', 'Education', 'Business capital', 'Emergency fund', 'General wealth'];
+  var PRIORITIES = [['essential', 'Essential'], ['important', 'Important'], ['nice', 'Nice to have']];
+  var LIQ = [['no', 'No, I will leave it alone'], ['maybe', 'Maybe'], ['likely', 'Likely']];
+
+  function ptsOf(group, value) {
+    var o = LIFE[group].opts;
+    for (var i = 0; i < o.length; i++) if (o[i][0] === value) return o[i][2];
+    return 0;
+  }
+
+  function interpYears(y) {
+    var pts = [[0, 0], [1, 5], [2, 15], [3, 25], [5, 40], [7, 55], [10, 70], [15, 85], [20, 100]];
+    if (y >= 20) return 100;
+    for (var i = 1; i < pts.length; i++) {
+      if (y <= pts[i][0]) {
+        var a = pts[i - 1], b = pts[i];
+        return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]);
+      }
+    }
+    return 100;
+  }
+
+  function bandIndex(score) {
+    var idx = 0;
+    for (var i = 0; i < BANDS.length; i++) if (score >= BANDS[i].min) idx = i;
+    return idx;
+  }
+
+  function annuity(rAnnual, n) {
+    var rm = Math.pow(1 + rAnnual, 1 / 12) - 1;
+    return rm < 1e-9 ? n : (Math.pow(1 + rm, n) - 1) / rm;
+  }
+  function months(y) { return Math.max(1, Math.round(y * 12)); }
+  function fv(S, C, r, y) {
+    var n = months(y);
+    return S * Math.pow(1 + r, n / 12) + C * annuity(r, n);
+  }
+  function reqMonthly(S, Tf, r, y) {
+    var n = months(y);
+    var resid = Tf - S * Math.pow(1 + r, n / 12);
+    return resid <= 0 ? 0 : resid / annuity(r, n);
+  }
+  function reqReturn(S, C, Tf, y) {
+    if (fv(S, C, 0, y) >= Tf) return 0;
+    if (fv(S, C, 0.3, y) < Tf) return null;
+    var lo = 0, hi = 0.3;
+    for (var i = 0; i < 60; i++) {
+      var mid = (lo + hi) / 2;
+      if (fv(S, C, mid, y) >= Tf) hi = mid; else lo = mid;
+    }
+    return hi;
+  }
+
+  function scoreAppetite(a) {
+    var sum = 0, n = 0, i;
+    for (i = 0; i < APPETITE.length; i++) { sum += Number(a[APPETITE[i].id]); n++; }
+    var score = (sum / n - 1) / 3 * 100;
+    var adj = 0;
+    if (Number(a.q6) === 1 && Number(a.q1) >= 3) adj = -10;
+    return { score: Math.max(0, Math.min(100, score + adj)), adj: adj };
+  }
+
+  function scoreCapacity(life) {
+    var total = 0, parts = {};
+    for (var k in LIFE) { parts[k] = ptsOf(k, life[k]); total += parts[k]; }
+    var capped = (life.emerg === 'lt1' || life.debt === 'heavy') && total > 30;
+    return { score: capped ? 30 : total, raw: total, capped: capped, parts: parts };
+  }
+
+  function scoreHorizon(years, liq) {
+    var s = interpYears(years);
+    if (liq === 'likely') s -= 20; else if (liq === 'maybe') s -= 8;
+    return Math.max(0, s);
+  }
+
+  function money(n) { return '₱' + Math.round(n).toLocaleString('en-PH'); }
+  function pct(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+
+  function evaluate(inp) {
+    var as = inp.assumptions;
+    var bands = BANDS.map(function (b, i) { return Object.assign({}, b, { ret: as.returns[i] }); });
+    var ap = scoreAppetite(inp.appetite);
+    var cap = scoreCapacity(inp.life);
+    var hz = scoreHorizon(inp.years, inp.liquidity);
+    var hzCap = Math.min(100, hz + 15);
+    var final = Math.min(ap.score, cap.score, hzCap);
+    var limiting = 'appetite';
+    if (cap.score < ap.score && cap.score <= hzCap) limiting = 'capacity';
+    if (hzCap < ap.score && hzCap < cap.score) limiting = 'horizon';
+    var bi = bandIndex(final);
+    var band = bands[bi];
+
+    var g = inp.goal, goal = null;
+    if (g.target > 0 && inp.years > 0) {
+      var y = Math.max(inp.years, 0.25);
+      var Tf = g.target * Math.pow(1 + as.inflation / 100, y);
+      var r = band.ret / 100;
+      var proj = fv(g.saved, g.monthly, r, y);
+      var rr = reqReturn(g.saved, g.monthly, Tf, y);
+      var rows = [-2, 0, 2].map(function (d) {
+        var rate = Math.max(0, r + d / 100);
+        return { label: d < 0 ? 'Cautious' : d > 0 ? 'Optimistic' : 'Your profile', rate: rate,
+                 projected: fv(g.saved, g.monthly, rate, y), needMonthly: reqMonthly(g.saved, Tf, rate, y) };
+      });
+      var ratio = proj / Tf;
+      goal = { futureTarget: Tf, projected: proj, ratio: ratio, reqReturn: rr, rows: rows,
+               status: ratio >= 1 ? 'on' : ratio >= 0.8 ? 'close' : 'behind',
+               needMonthly: reqMonthly(g.saved, Tf, r, y) };
+    }
+
+    var flags = [];
+    var CODES = [
+      [/^Your emergency fund covers under/, 'efund_low'], [/^Your emergency fund covers 1 to 3/, 'efund_mid'],
+      [/^Heavy high-interest/, 'debt_heavy'], [/^You carry some/, 'debt_some'], [/^People depend/, 'no_insurance'],
+      [/^You are willing/, 'over_willing'], [/^Your situation can handle/, 'under_willing'], [/^Money needed within/, 'short_horizon'],
+      [/^You may need this money/, 'liquidity'], [/^You said you would hold/, 'behavior_gap'], [/^Your answers on acceptable/, 'conflict'],
+      [/^Emergency money/, 'efund_goal'], [/^This goal cannot/, 'goal_unreachable'], [/Above 12% is not a plan/, 'goal_over12'],
+      [/^At your current saving/, 'goal_gap']
+    ];
+    function add(sev, text) {
+      var code = 'other';
+      for (var c = 0; c < CODES.length; c++) if (CODES[c][0].test(text)) { code = CODES[c][1]; break; }
+      flags.push({ sev: sev, text: text, code: code });
+    }
+    var L = inp.life;
+    if (L.emerg === 'lt1') add('high', 'Your emergency fund covers under a month. Build 3 to 6 months of expenses in safe, liquid savings before investing for growth.');
+    else if (L.emerg === '1to3') add('med', 'Your emergency fund covers 1 to 3 months. Aim for 3 to 6 months so a bad month never forces you to sell investments.');
+    if (L.debt === 'heavy') add('high', 'Heavy high-interest debt usually costs more than investments reliably earn. Pay it down first.');
+    else if (L.debt === 'some') add('med', 'You carry some high-interest debt. Compare its rate with realistic returns before investing extra.');
+    if (L.dep !== '0' && L.ins === 'none') add('high', 'People depend on your income and you have no insurance. Close that gap before taking investment risk.');
+    if (ap.score - cap.score >= 25) add('med', 'You are willing to take more risk than your situation can absorb. Your profile is held at your capacity.');
+    if (cap.score - ap.score >= 25) add('note', 'Your situation can handle more risk than you feel comfortable with. Comfort matters, so do not force it, but check whether your goal needs more growth.');
+    if (inp.years < 3 && ap.score >= 65) add('med', 'Money needed within 3 years should not depend on volatile assets, even if you are comfortable with risk.');
+    if (inp.liquidity === 'likely') add('med', 'You may need this money before the goal date. Keep part of it easy to withdraw.');
+    if (ap.adj < 0) add('note', 'You said you would hold through a drop, but you sold in the last one. Your past behavior counts more, so your risk appetite score was lowered by 10.');
+    if (Math.abs(Number(inp.appetite.q2) - Number(inp.appetite.q4)) >= 2) add('note', 'Your answers on acceptable losses and on what matters most point in different directions. Revisit both before relying on this result.');
+    if (g.name === 'Emergency fund') add('note', 'Emergency money belongs in safe, liquid places. Treat the growth profile above as not applying to this goal.');
+    if (goal) {
+      var cr = goal.reqReturn;
+      if (cr === null) add('high', 'This goal cannot be reached at any realistic return with these inputs. At your profile\'s assumed return you would need about ' + money(goal.needMonthly) + ' a month. You can also lengthen the time or lower the target.');
+      else if (cr > 0.12) add('high', 'At your current saving the goal needs about ' + pct(cr) + ' a year. Above 12% is not a plan. Change the target, the time or the monthly amount (about ' + money(goal.needMonthly) + ' a month at your profile\'s return).');
+      else if (cr * 100 > band.ret + 1.5) add(g.priority === 'essential' ? 'high' : 'med', 'At your current saving the goal needs about ' + pct(cr) + ' a year, above the ' + pct(band.ret / 100) + ' assumed for your profile. Adding to your monthly saving (about ' + money(goal.needMonthly) + ') is safer than taking more risk.');
+    }
+    var order = { high: 0, med: 1, note: 2 };
+    flags.sort(function (a, b) { return order[a.sev] - order[b.sev]; });
+
+    return { appetite: ap.score, capacity: cap, horizon: hz, horizonCap: hzCap, final: final, limiting: limiting,
+             bandIndex: bi, band: band, bands: bands, goal: goal, flags: flags,
+             badYear: [band.bad[0], band.bad[1]] };
+  }
+
+  return { BANDS: BANDS, LIFE: LIFE, APPETITE: APPETITE, GOALS: GOALS, PRIORITIES: PRIORITIES, LIQ: LIQ,
+           evaluate: evaluate, money: money, pct: pct, bandIndex: bandIndex, fv: fv };
+})();
+
+
+</script>
+<script>
+(function () {
+  /* ---- Edit these three values before you publish (see SETUP.md) ---- */
+  var CONFIG = {
+    ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbxPcbYbyJIwVlALG92FlFWA3JkRrlixP1E7mvIMyR_EmimvUkjhrlUmhzqxcDCLB1qVnA/exec',            // paste your Google Apps Script web app URL here
+    OWNER_NAME: 'Jayson Agena',     // shown in the privacy line and footer
+    CONTACT_EMAIL: 'jsonagena03@gmail.com', // where people write to remove their data
+    ASSUMPTIONS: { inflation: 4, returns: [4.5, 5.5, 7, 8.5, 10] }
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var state = { leadSent: false, lastText: '' };
+  var SAMPLE = {
+    g_name: 'Home or property', g_target: 1500000, g_saved: 150000, g_monthly: 12000, g_priority: 'important',
+    h_years: 8, h_liq: 'no',
+    life: { income: 'stable', emerg: '3to6', debt: 'none', dep: '0', ins: 'partial', save: '15to30' },
+    q: { q1: 3, q2: 3, q3: 2, q4: 3, q5: 2, q6: 2 }
+  };
+
+  function selectHtml(id, label, opts) {
+    return '<div class="f" data-for="' + id + '"><label class="l" for="' + id + '">' + label + '</label><select id="' + id + '"><option value="">Choose one</option>' +
+      opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>';
+  }
+  function numHtml(id, label, ph, step, min, max) {
+    return '<div class="f" data-for="' + id + '"><label class="l" for="' + id + '">' + label + '</label><input id="' + id + '" type="number" inputmode="decimal" placeholder="' + ph + '" step="' + step + '" min="' + min + '"' + (max ? ' max="' + max + '"' : '') + '></div>';
+  }
+
+  function build() {
+    var h = '';
+    h += '<div class="card"><h2>1. Your goal</h2><p class="hint">One goal at a time gives the clearest answer.</p><div class="fields">' +
+      selectHtml('g_name', 'What are you saving for?', RP.GOALS.map(function (g) { return [g, g]; })) +
+      numHtml('g_target', 'Target amount, in today’s pesos', 'e.g. 1500000', 10000, 0) +
+      '<div class="row2">' + numHtml('g_saved', 'Saved so far (₱)', '0', 5000, 0) + numHtml('g_monthly', 'Added each month (₱)', '0', 500, 0) + '</div>' +
+      selectHtml('g_priority', 'How important is it?', RP.PRIORITIES) + '</div></div>';
+    h += '<div class="card"><h2>2. Time horizon</h2><p class="hint">When do you need the money?</p><div class="fields">' +
+      numHtml('h_years', 'Years until you need it', 'e.g. 8', 1, 0.5, 60) +
+      selectHtml('h_liq', 'Might you need to withdraw before then?', RP.LIQ) + '</div></div>';
+    h += '<div class="card"><h2>3. Your life setup</h2><p class="hint">This sets how much risk you can afford, whatever you feel.</p><div class="fields">';
+    Object.keys(RP.LIFE).forEach(function (k) {
+      var L = RP.LIFE[k];
+      h += selectHtml('l_' + k, L.label, L.opts.map(function (o) { return [o[0], o[1]]; }));
+    });
+    h += '</div></div>';
+    h += '<div class="card"><h2>4. Your comfort with risk</h2><p class="hint">Pick what you would really do, not what sounds best.</p><div class="fields">';
+    RP.APPETITE.forEach(function (q) {
+      h += '<div class="f" data-for="' + q.id + '"><fieldset><legend>' + q.label + '</legend><div class="opts">' +
+        q.opts.map(function (o) { return '<label class="opt"><input type="radio" name="' + q.id + '" value="' + o[0] + '"><span>' + o[1] + '</span></label>'; }).join('') +
+        '</div></fieldset></div>';
+    });
+    h += '</div></div>';
+    $('#form').innerHTML = h;
+  }
+
+  function fillSample() {
+    ['g_name', 'g_target', 'g_saved', 'g_monthly', 'g_priority', 'h_years', 'h_liq'].forEach(function (id) { $('#' + id).value = SAMPLE[id]; });
+    Object.keys(SAMPLE.life).forEach(function (k) { $('#l_' + k).value = SAMPLE.life[k]; });
+    Object.keys(SAMPLE.q).forEach(function (k) { var r = document.querySelector('input[name="' + k + '"][value="' + SAMPLE.q[k] + '"]'); if (r) r.checked = true; });
+    clearBad(); $('#formErr').hidden = true;
+  }
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+
+  function read() {
+    var life = {}, app = {};
+    Object.keys(RP.LIFE).forEach(function (k) { life[k] = $('#l_' + k).value; });
+    RP.APPETITE.forEach(function (q) { var c = document.querySelector('input[name="' + q.id + '"]:checked'); app[q.id] = c ? c.value : 2; });
+    return {
+      goal: { name: $('#g_name').value, target: num('#g_target'), saved: num('#g_saved'), monthly: num('#g_monthly'), priority: $('#g_priority').value },
+      years: num('#h_years'), liquidity: $('#h_liq').value, life: life, appetite: app, assumptions: CONFIG.ASSUMPTIONS
+    };
+  }
+
+  function clearBad() { document.querySelectorAll('.f.bad').forEach(function (n) { n.classList.remove('bad'); }); }
+
+  function validate() {
+    clearBad();
+    var bad = [];
+    var need = ['g_name', 'g_priority', 'h_liq'].concat(Object.keys(RP.LIFE).map(function (k) { return 'l_' + k; }));
+    need.forEach(function (id) { if (!$('#' + id).value) bad.push(id); });
+    if (!(num('#g_target') > 0)) bad.push('g_target');
+    if (!(num('#h_years') > 0)) bad.push('h_years');
+    RP.APPETITE.forEach(function (q) { if (!document.querySelector('input[name="' + q.id + '"]:checked')) bad.push(q.id); });
+    bad.forEach(function (id) { var n = document.querySelector('.f[data-for="' + id + '"]'); if (n) n.classList.add('bad'); });
+    if (bad.length) {
+      var e = $('#formErr'); e.textContent = 'Please answer the ' + bad.length + ' highlighted question' + (bad.length > 1 ? 's' : '') + '.'; e.hidden = false;
+      var first = document.querySelector('.f.bad');
+      try { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { }
+      return false;
+    }
+    $('#formErr').hidden = true;
+    return true;
+  }
+
+  var DESC = function (s) { return s < 25 ? 'Low' : s < 45 ? 'Lowish' : s < 65 ? 'Moderate' : s < 85 ? 'High' : 'Very high'; };
+  var LIMIT = {
+    appetite: 'Your comfort with risk sets the profile. Your situation and time horizon would allow more.',
+    capacity: 'Your life setup sets the profile. You may be willing to take more risk than you can afford.',
+    horizon: 'Your time horizon sets the profile. Short horizons limit how much risk makes sense.'
+  };
+  var TAG = { high: 'High', med: 'Medium', note: 'Note' };
+
+  function meter(label, score, note) {
+    return '<div><div class="mh"><span>' + label + '</span><strong>' + Math.round(score) + '<small style="font-weight:400;color:var(--muted)"> / 100</small></strong></div>' +
+      '<div class="track" role="img" aria-label="' + label + ' ' + Math.round(score) + ' out of 100"><div class="fill" style="width:' + Math.round(score) + '%"></div></div><p class="mn">' + DESC(score) + '. ' + note + '</p></div>';
+  }
+
+  function summaryText(r, inp) {
+    var m = RP.money, p = RP.pct;
+    var lines = ['Your Investor Profile Check', '', 'Profile: ' + r.band.name, r.band.blurb,
+      'Willingness ' + Math.round(r.appetite) + ', Capacity ' + Math.round(r.capacity.score) + ', Horizon ' + Math.round(r.horizon) + ' (each out of 100)', '',
+      'Goal: ' + inp.goal.name + ', target ' + m(inp.goal.target) + ' in ' + inp.years + ' years, saved ' + m(inp.goal.saved) + ', adding ' + m(inp.goal.monthly) + ' a month'];
+    if (r.goal) lines.push('Projected at ' + p(r.band.ret / 100) + ' a year: ' + m(r.goal.projected) + ' against ' + m(r.goal.futureTarget) + ' needed (' + r.goal.status + ')');
+    lines.push('');
+    if (r.flags.length) { lines.push('Red flags and notes:'); r.flags.forEach(function (f) { lines.push('- [' + TAG[f.sev] + '] ' + f.text); }); }
+    else lines.push('No red flags from your answers.');
+    lines.push('', 'Educational only. This is not investment advice and names no products.');
+    return lines.join('\n');
+  }
+
+  function render(r, inp) {
+    var m = RP.money, p = RP.pct, base = inp.goal.saved > 0 ? inp.goal.saved : 100000;
+    var h = '<div class="res">';
+    h += '<div><h2>Your profile</h2><div class="profile-name">' + r.band.name + '</div><p style="margin:0">' + r.band.blurb + '</p>' +
+      '<div class="scale" aria-hidden="true">' + RP.BANDS.map(function (b, i) { return '<div class="seg' + (i === r.bandIndex ? ' on' : '') + '"></div>'; }).join('') + '</div>' +
+      '<div class="scale-labels" aria-hidden="true"><span>Conservative</span><span>Mod. conservative</span><span>Balanced</span><span>Growth</span><span>Aggressive</span></div>' +
+      '<p class="limit"><b>What sets it:</b> ' + LIMIT[r.limiting] + '</p>' +
+      '<p class="fine" style="margin-top:8px">A bad year at this profile might look like ' + r.badYear[0] + '% to ' + r.badYear[1] + '%. On ' + m(base) + ' that is a drop of about ' + m(Math.abs(r.badYear[1]) / 100 * base) + ' to ' + m(Math.abs(r.badYear[0]) / 100 * base) + '. Illustrative, not a limit.</p></div>';
+    h += '<div class="meters"><h2>Three lenses</h2>' +
+      meter('Willingness (risk appetite)', r.appetite, 'How you say you react to losses.') +
+      meter('Capacity (life setup)', r.capacity.score, r.capacity.capped ? 'Capped at 30 because of the emergency fund or debt answer.' : 'How much loss your finances can absorb.') +
+      meter('Time horizon', r.horizon, 'Longer time gives room to recover.') + '</div>';
+    if (r.goal) {
+      var g = r.goal, pill = { on: 'On track', close: 'Close', behind: 'Behind' }[g.status];
+      h += '<div><h2>Goal check: ' + inp.goal.name + ' <span class="pill ' + g.status + '">' + pill + '</span></h2>' +
+        '<div class="kv"><div><span>Target in future pesos</span><b>' + m(g.futureTarget) + '</b></div>' +
+        '<div><span>Projected at ' + p(r.band.ret / 100) + '</span><b>' + m(g.projected) + '</b></div>' +
+        '<div><span>Return your saving needs</span><b>' + (g.reqReturn === null ? 'Over 30%' : p(g.reqReturn)) + '</b></div>' +
+        '<div><span>Monthly needed at your profile</span><b>' + m(g.needMonthly) + '</b></div></div>' +
+        '<div class="tw"><table><thead><tr><th>Scenario</th><th>Return</th><th>Projected</th><th>Monthly needed</th></tr></thead><tbody>' +
+        g.rows.map(function (x) { return '<tr><td>' + x.label + '</td><td>' + p(x.rate) + '</td><td>' + m(x.projected) + '</td><td>' + m(x.needMonthly) + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="fine" style="margin-top:8px">Assumes ' + inp.assumptions.inflation + '% inflation, so the target keeps its buying power, and ' + p(r.band.ret / 100) + ' a year for your profile. Illustrative, not a forecast.</p></div>';
+    }
+    h += '<div><h2>Red flags and notes</h2><ul class="flags">' +
+      (r.flags.length ? r.flags.map(function (f) { return '<li class="' + f.sev + '"><span class="tag">' + TAG[f.sev] + '</span><span>' + f.text + '</span></li>'; }).join('')
+        : '<li class="okk"><span class="tag">Clear</span><span>No red flags from your answers.</span></li>') + '</ul></div>';
+    h += '<div><h2>Next steps</h2><ol class="steps">' +
+      '<li>Fix any High flags before adding investment risk.</li>' +
+      '<li>Write your goal as an amount and a date. Review it once a year or after a big life change.</li>' +
+      '<li>Decide now what you will do in a 20% drop, so you are not deciding in the moment.</li>' +
+      '<li>Take this summary to a licensed adviser for product choices. This tool does not pick any.</li></ol></div>';
+    h += '<div class="actions"><button class="btn" type="button" id="copyBtn">Copy summary</button></div><div id="copyOut"></div>';
+    h += '<details class="how"><summary>How the score works</summary>' +
+      '<p><b>Willingness</b> is the average of six answers about losses, experience and priorities, scaled 0 to 100. If you sold in the last drop but say you would hold, it drops 10 points.</p>' +
+      '<p><b>Capacity</b> adds points for emergency fund (25), no high-interest debt (20), stable income (20), saving rate (15), few dependents (10) and insurance (10). With under 1 month of savings or heavy debt it is capped at 30.</p>' +
+      '<p><b>Horizon</b> maps years to 0 to 100 (5 years is 40, 10 years is 70, 20 or more is 100), minus points if you may withdraw early.</p>' +
+      '<p><b>Profile</b> follows the lowest of willingness, capacity and horizon plus 15. Bands: under 25 Conservative, 25 to 44 Moderately conservative, 45 to 64 Balanced, 65 to 84 Growth, 85 or more Aggressive.</p></details></div>';
+    $('#results').innerHTML = h;
+  }
+
+  function showResults() {
+    var inp = read(), r = RP.evaluate(inp);
+    state.lastText = summaryText(r, inp);
+    render(r, inp);
+    syncSub();
+    $('#formView').hidden = true; $('#resultView').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function syncSub() {
+    $('#subForm').hidden = state.leadSent;
+    $('#subDone').hidden = !state.leadSent;
+    $('#demoNote').hidden = !!CONFIG.ENDPOINT_URL;
+  }
+
+  function leadPayload() {
+    var inp = read(), r = RP.evaluate(inp);
+    return {
+      email: $('#e_email').value.trim(), website: $('#e_web').value,
+      consent: $('#e_c1').checked,
+      profile: r.band.name, appetite: Math.round(r.appetite), capacity: Math.round(r.capacity.score), horizon: Math.round(r.horizon),
+      goal: inp.goal.name, years: inp.years, priority: inp.goal.priority, goalStatus: r.goal ? r.goal.status : 'none',
+      flags: r.flags.map(function (f) { return f.code; }).join(','),
+      summary: summaryText(r, inp)
+    };
+  }
+
+  function sendLead(payload) {
+    if (!CONFIG.ENDPOINT_URL) return Promise.resolve('demo');
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    return fetch(CONFIG.ENDPOINT_URL, {
+      method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined
+    }).then(function () { clearTimeout(t); return 'sent'; }, function () { clearTimeout(t); return 'failed'; });
+  }
+
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  $('#ctaBtn').addEventListener('click', function () { if (validate()) showResults(); });
+
+  $('#subForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('#subErr'), em = $('#e_email').value.trim();
+    $('#emailField').classList.remove('bad');
+    if (!emailOk(em)) { $('#emailField').classList.add('bad'); err.textContent = 'Enter a valid email address, like name@example.com.'; err.hidden = false; $('#e_email').focus(); return; }
+    if (!$('#e_c1').checked) { err.textContent = 'Please tick the box so we can email you.'; err.hidden = false; return; }
+    err.hidden = true;
+    var btn = $('#subBtn'); btn.disabled = true; btn.textContent = 'Sending...';
+    sendLead(leadPayload()).then(function (status) {
+      btn.disabled = false; btn.textContent = 'Email me a copy';
+      if (status === 'failed') { err.textContent = 'We could not send that just now. Check your connection and try again.'; err.hidden = false; return; }
+      state.leadSent = true;
+      $('#subDoneText').textContent = status === 'demo' ? 'Demo mode: nothing was saved or sent.' : 'Done. A copy is on its way. Check your spam folder if you do not see it.';
+      syncSub();
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    var id = e.target.id;
+    if (id === 'copyBtn') {
+      var box = function () { $('#copyOut').innerHTML = '<textarea id="copyBox" readonly aria-label="Summary text"></textarea>'; var t = $('#copyBox'); t.value = state.lastText; t.focus(); t.select(); };
+      try { navigator.clipboard.writeText(state.lastText).then(function () { $('#copyOut').innerHTML = '<p class="fine" style="margin-top:8px">Summary copied.</p>'; }, box); } catch (x) { box(); }
+    } else if (id === 'editBtn') { $('#resultView').hidden = true; $('#formView').hidden = false; window.scrollTo(0, 0); }
+    else if (id === 'restartBtn') { build(); state.leadSent = false; $('#e_email').value = ''; $('#e_c1').checked = false; $('#subErr').hidden = true; $('#resultView').hidden = true; $('#formView').hidden = false; window.scrollTo(0, 0); }
+    else if (id === 'sampleBtn') { fillSample(); }
+  });
+  document.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('.f.bad'); if (f) f.classList.remove('bad'); });
+  document.addEventListener('change', function (e) { var f = e.target.closest && e.target.closest('.f.bad'); if (f) f.classList.remove('bad'); });
+
+  $('#privacy').textContent = 'We use your email only to send your result and occasional money-planning tips. We keep your email, your profile and scores, and your goal type. The amounts you entered are used to work out your result and appear in the emailed summary. We do not sell your data. To unsubscribe or have your data removed, email ' + CONFIG.CONTACT_EMAIL + '. This site is run by ' + CONFIG.OWNER_NAME + '.';
+  $('#foot').textContent = 'Run by ' + CONFIG.OWNER_NAME + '. Educational tool only. Not investment advice.';
+  build();
+})();
+</script>
+</body>
+</html>
